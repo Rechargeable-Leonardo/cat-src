@@ -22,9 +22,7 @@
 
 运行 `node build.cjs` 将本目录的模块和素材打包为 `docs/index.html`。加上 `--offline` 还会在仓库上一级目录写入 `黑猫暴食夜.html`。游戏本身不需要 Node 或网络。
 
-GitHub Pages 从 `main` 分支的 `/docs` 自动发布。修改源码后请运行打包命令，把源码和生成的 HTML 一起提交。
-
-Vercel 当前独立部署。在已登录并绑定到 `cat-src` 的目录运行 `vercel deploy --prod` 即可更新。Vercel 会先执行 `node build.cjs --check` 核对源码与成品，再发布同一目录。
+GitHub Pages 和 Vercel 都跟随 `main` 分支自动发布。修改源码后请运行打包命令，把源码和生成的 HTML 一起提交。GitHub Pages 直接发布 `/docs`。Vercel 在发布同一目录前会运行 `node build.cjs --check`，核对源码与成品是否一致。
 
 浏览器测试需要本机 Chrome 与 Playwright。
 
