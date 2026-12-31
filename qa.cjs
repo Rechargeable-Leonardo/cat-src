@@ -1,19 +1,29 @@
-// Run node qa.cjs [--home] with Playwright and local Chrome. No server or network needed.
+// Defaults to the offline build. Use --url https://.../ to verify a deployed copy.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path');
-const url=pathToFileURL(path.resolve(__dirname,'docs/index.html')).href;
+const entry=path.resolve(__dirname,'docs/index.html');
+const online=process.argv.includes('--url');
+const url=online?new URL(process.argv[process.argv.indexOf('--url')+1]).href:pathToFileURL(entry).href;
+if(online)assert.equal(new URL(url).protocol,'https:');
 const homeOnly=process.argv.includes('--home');
 const errors=[];
 
 async function open(browser,mobile){
   const viewport=mobile?{width:390,height:844}:{width:1366,height:768};
-  const p=await browser.newPage({viewport,hasTouch:mobile,isMobile:mobile,offline:true});
+  const p=await browser.newPage({viewport,hasTouch:mobile,isMobile:mobile,offline:!online});
   p.setDefaultTimeout(4500);
+  if(online)p.setDefaultNavigationTimeout(45000);
   p.on('pageerror',e=>errors.push(String(e)));
-  p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('External request: '+r.url())});
-  await p.goto(url);
+  p.on('request',r=>{if(/^https?:/.test(r.url())&&r.url()!==url)errors.push('External request: '+r.url())});
+  const response=await p.goto(url);
+  if(online){
+    assert.equal(response.status(),200);
+    assert.ok((await response.body()).equals(readFileSync(entry)),'Published HTML differs from docs/index.html');
+    console.log('PASS HTTPS 200, byte-identical HTML',url);
+  }
   await p.locator('#pick2').waitFor();
   return p;
 }
@@ -159,6 +169,6 @@ async function multitouch(p){
     if(!homeOnly)await multitouch(phone);
     await phone.close();
     assert.deepEqual(errors,[]);
-    console.log('PASS offline file, no layout or page errors');
+    console.log('PASS',online?'deployed site':'offline file','without layout or page errors');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -2,7 +2,7 @@
 
 黑猫恰人小游戏。组装一只圆头黑猫，冲进夜市，看看一分钟能吞掉多少人。
 
-[下载单文件游戏](https://github.com/Rechargeable-Leonardo/cat-src/raw/refs/heads/main/docs/index.html)
+[GitHub Pages 试玩](https://rechargeable-leonardo.github.io/cat-src/) · [Vercel 试玩](https://cat-src.vercel.app/) · [下载单文件游戏](https://github.com/Rechargeable-Leonardo/cat-src/raw/refs/heads/main/docs/index.html)
 
 将 `index.html` 保存到本地即可离线游玩，也可以改名为 `黑猫暴食夜.html` 发给朋友。部分手机聊天软件的文件预览不执行网页脚本，请保存文件后用浏览器打开。
 
@@ -22,11 +22,14 @@
 
 运行 `node build.cjs` 将本目录的模块和素材打包为 `docs/index.html`。加上 `--offline` 还会在仓库上一级目录写入 `黑猫暴食夜.html`。游戏本身不需要 Node 或网络。
 
-GitHub Pages 从 `main` 分支的 `/docs` 发布。Vercel 在构建时运行 `node build.cjs --check` 核对源码和成品，再发布同一目录。修改源码后请运行打包命令，把源码和生成的 HTML 一起提交。
+GitHub Pages 从 `main` 分支的 `/docs` 自动发布。修改源码后请运行打包命令，把源码和生成的 HTML 一起提交。
+
+Vercel 当前独立部署。在已登录并绑定到 `cat-src` 的目录运行 `vercel deploy --prod` 即可更新。Vercel 会先执行 `node build.cjs --check` 核对源码与成品，再发布同一目录。
 
 浏览器测试需要本机 Chrome 与 Playwright。
 
 - `node qa.cjs` 检查离线运行、16 个视口、27 种组合、键鼠及双指操作、偏好与纪录。
+- `node qa.cjs --url https://rechargeable-leonardo.github.io/cat-src/` 对线上版本执行同一套测试，并逐字节核对线上页面与本地成品。可将网址换成 Vercel 试玩地址。
 - `node poses.cjs` 检查 162 个猫咪姿势、鼠标移动和升级。
 - `node balance.cjs` 用 27 局可复现的模拟检查碰撞、升级、超时、加时和耗尽生命。
 - `node preview.cjs` 在浏览器中用游戏角色绘制上方预览图。

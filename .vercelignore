@@ -1,0 +1,10 @@
+.git/
+.env*
+node_modules/
+README.md
+qa.cjs
+poses.cjs
+balance.cjs
+preview.cjs
+poses.png
+*.log
