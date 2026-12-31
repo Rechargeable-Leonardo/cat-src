@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#110c2d">
+<title>黑猫暴食夜 · Midnight Munch</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<main id="app">
+  <section id="home" aria-label="组装黑猫">
+    <div id="scene"><div id="sparkles"></div></div>
+    <div class="studio">
+      <h1 id="logo" aria-label="黑猫暴食夜 · Midnight Munch"></h1>
+      <button id="kitty" aria-label="点圆头耄耋，预览吞噬动作" title="点圆头耄耋，预览吞噬动作">
+        <i class="shadow"></i><canvas width="128" height="96" id="model"></canvas>
+        <i id="thought"></i>
+      </button>
+      <aside id="kit" aria-label="黑猫部件">
+        <div class="tools">
+          <div class="record"><i data-i="trophy"></i>最高纪录 <strong id="best">0</strong> 人</div>
+          <button class="square sound" aria-label="音效"></button>
+          <button class="square" id="help" aria-label="玩法说明" title="玩法说明 (H)"><i data-i="help"></i></button>
+          <button class="square full" aria-label="切换全屏" title="切换全屏 (F)"></button>
+        </div>
+        <div id="bench" class="frame">
+          <div class="heading"><h2><i data-i="paw" data-color="#ffda65"></i>组装黑猫</h2>
+            <button id="shuffle" class="soft" title="随机组合 (R)"><i data-i="dice"></i>随机组合</button>
+          </div>
+          <div id="parts"></div>
+          <button id="start" class="gold"><i data-i="play" data-color="#2a1634"></i>开始狩猎<i class="shine"></i></button>
+        </div>
+      </aside>
+      <footer class="homeTips">
+        <span class="desktopTip"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><em> / </em><i data-i="mouse"></i> 移动</span>
+        <span class="desktopTip"><kbd>空格</kbd> 冲刺</span>
+        <span class="touchTip">拖动移动 · 点击闪电冲刺</span>
+        <span><i data-i="paw" data-color="#ffcd5a"></i> 靠近自动吞噬</span>
+      </footer>
+    </div>
+  </section>
+  <section id="hunt" aria-label="街区狩猎" hidden>
+    <canvas id="field"></canvas>
+    <div class="topHud">
+      <div class="status hudPanel">
+        <div id="hearts"></div>
+        <div id="level"><b id="lv">LV.1</b><div class="track"><div id="xp"></div></div></div>
+      </div>
+      <div id="timer" class="hudPanel"><i data-i="clock"></i><span id="clock">01:00</span></div>
+      <div class="actions">
+        <div id="score" class="hudPanel"><i data-i="paw" data-color="#ffda58"></i><b id="count">0</b><small>人</small></div>
+        <button id="pause" class="square" aria-label="暂停" title="暂停 (Esc)"><i data-i="pause"></i></button>
+      </div>
+    </div>
+    <div id="toast"></div>
+    <div id="combo"></div>
+    <div id="joy"><i></i></div>
+    <div id="dragTip" class="touchTip">拖动移动</div>
+    <div id="dashWrap"><div id="dashText" class="desktopTip">空格冲刺</div><button id="dash" aria-label="冲刺"><i data-i="bolt" data-color="#241737"></i><span></span></button></div>
+    <div id="controlsHint" class="desktopTip"><kbd>WASD</kbd> 或按住鼠标移动　 <kbd>空格</kbd> 冲刺　 靠近自动吞噬</div>
+  </section>
+  <section id="veil" hidden>
+    <div class="frame" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+  </section>
+</main>
+<script>/* SCRIPT */</script>
+</body></html>
